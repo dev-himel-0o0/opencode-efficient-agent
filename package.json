@@ -1,0 +1,49 @@
+{
+  "name": "opencode-efficient-agent",
+  "version": "1.0.0",
+  "description": "An intelligent OpenCode agent that analyzes prompts and automatically selects the best available free model and reasoning variant for every task.",
+  "author": {
+    "name": "Himel",
+    "email": "dev.himel.0@gmail.com"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "index.js",
+  "bin": {
+    "dev-xcg": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:test": "tsc -p tsconfig.test.json",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build:test && node --test dist-test/test",
+    "start": "node dist/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dev-himel-0o0/opencode-efficient-agent.git"
+  },
+  "keywords": [
+    "opencode",
+    "agent",
+    "ai",
+    "intelligent",
+    "model-selection",
+    "reasoning-variant"
+  ],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/dev-himel-0o0/opencode-efficient-agent/issues"
+  },
+  "homepage": "https://github.com/dev-himel-0o0/opencode-efficient-agent#readme",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}
