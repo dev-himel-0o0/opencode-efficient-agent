@@ -1,7 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "skills": ["./.opencode/skills/opencode-plugin-development"],
-  "plugins": ["./"],
   "agents": {
     "efficient": {
       "mode": "primary",

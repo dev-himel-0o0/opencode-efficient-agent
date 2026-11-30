@@ -40,6 +40,7 @@ Add the `efficient` agent to your global OpenCode config to make it available in
 The `auto` model ID is a routing seed, not a model selection. Efficient reads the current model catalog through OpenCode's plugin API for each new request and selects an `opencode` model only when its reported costs are explicitly zero. This avoids pinning the agent to a specific free model that may later become unavailable. Model resolution is limited to the same provider.
 
 The plugin installation command installs the plugin; the `agents.efficient` block registers the agent in OpenCode.
+Avoid configuring both the installed package and a local `./` plugin path in the same project, or Efficient may load twice.
 
 ## Use
 
@@ -48,6 +49,8 @@ Start OpenCode and select **Efficient** as the primary agent. Open the agent pic
 Efficient considers task type, complexity, tool requirements, image input, model capabilities, and supported reasoning variants. It selects only enabled `opencode` chat models whose reported input, output, cache-read, and cache-write costs are all zero. Missing or incomplete cost or capability information is not treated as free or supported.
 
 Routing applies only while Efficient is selected. Build, Plan, and the default agent are unchanged. If no eligible model supports a request, Efficient reports an error rather than selecting a paid or incompatible model. Model selection happens before a request; automatic switching after a rate limit or provider failure is not supported.
+
+After routing, Efficient updates the current session's model selection so the composer reflects the actual model and selected variant. OpenCode controls the model label shown with a completed response; Efficient leaves that metadata unchanged.
 
 ## Contributing
 

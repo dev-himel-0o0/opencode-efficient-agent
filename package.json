@@ -1,6 +1,6 @@
 {
   "name": "opencode-efficient-agent",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "OpenCode plugin that dynamically routes the Efficient agent to verified free models.",
   "author": {
     "name": "Himel",

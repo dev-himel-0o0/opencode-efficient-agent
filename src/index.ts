@@ -79,6 +79,17 @@ export default Plugin.define({
         ),
       };
 
+      await ctx.session.switchModel({
+        sessionID: event.sessionID,
+        model: {
+          providerID: selection.providerID,
+          id: selection.id,
+          ...(selection.variant === undefined
+            ? {}
+            : { variant: selection.variant }),
+        },
+      });
+
       routesBySession.set(event.sessionID, route);
       event.model = route.model;
     });
