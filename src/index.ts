@@ -1,7 +1,7 @@
 import { Model, Plugin } from "@opencode/plugin";
 import { analyzePrompt } from "./analyze-prompt.js";
 import { toRoutableModel } from "./model-catalog.js";
-import { hasVerifiedStartingModel, selectModel } from "./routing.js";
+import { isValidStartingModel, selectModel } from "./routing.js";
 
 const AGENT_ID = "efficient";
 
@@ -42,9 +42,9 @@ export default Plugin.define({
       }
 
       const currentModels = (await ctx.model.list()).data.map(toRoutableModel);
-      if (!hasVerifiedStartingModel(currentModels, event.model)) {
+      if (!isValidStartingModel(currentModels, event.model)) {
         throw new Error(
-          "Efficient's configured starting model must be an enabled, verified zero-cost chat model from the opencode provider.",
+          "Efficient must use the opencode/auto seed or an enabled, verified zero-cost chat model from the opencode provider.",
         );
       }
 

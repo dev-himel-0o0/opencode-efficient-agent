@@ -4,6 +4,7 @@ import { toRoutableModel, type RoutableModel } from "../src/model-catalog.js";
 import {
   hasVerifiedStartingModel,
   isVerifiedFreeModel,
+  isValidStartingModel,
   selectModel,
   selectVariant,
 } from "../src/routing.js";
@@ -94,6 +95,23 @@ describe("hasVerifiedStartingModel", () => {
     expect(hasVerifiedStartingModel(models, { providerID: "openai", id: "free-model" })).toBe(
       false,
     );
+  });
+});
+
+describe("isValidStartingModel", () => {
+  it("accepts the dynamic seed for the opencode provider without a fixed catalog entry", () => {
+    expect(isValidStartingModel([], { providerID: "opencode", id: "auto" })).toBe(true);
+    expect(isValidStartingModel([], { providerID: "other", id: "auto" })).toBe(false);
+  });
+
+  it("still requires a configured non-dynamic seed to be verified free", () => {
+    const models = [model(), model({ id: "paid", costs: [{ input: 1 }] })];
+
+    expect(isValidStartingModel(models, { providerID: "opencode", id: "free-model" })).toBe(
+      true,
+    );
+    expect(isValidStartingModel(models, { providerID: "opencode", id: "paid" })).toBe(false);
+    expect(isValidStartingModel([], { providerID: "opencode", id: "missing" })).toBe(false);
   });
 });
 

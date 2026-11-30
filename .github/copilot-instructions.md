@@ -13,7 +13,7 @@ Read [AGENTS.md](../AGENTS.md) for the repository's full architecture, constrain
 ## Routing Invariants
 
 - Use the `@opencode/plugin` V2 SDK; route only the `efficient` agent through the experimental `experimental.model.resolve` hook.
-- Require Efficient's configured starting model to be an enabled, verified free model from provider `opencode`; the hook cannot switch providers.
+- Configure Efficient with the `opencode/auto` routing seed; the hook cannot switch providers, and every selected model must be verified free from live metadata.
 - Only select enabled chat models from provider `opencode` whose every reported cost tier explicitly has zero input/output/cache costs. Missing price data is not free.
 - Require reported tool/image capability when the prompt needs it. Select reasoning variants only from declared IDs; do not infer capabilities from model names.
 - Cache the chosen model per session and user-message ID. Do not modify Build, Plan, or OpenCode's default agent.

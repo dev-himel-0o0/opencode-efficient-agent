@@ -7,6 +7,8 @@ export interface ModelSelection {
   variant?: string;
 }
 
+export const DYNAMIC_MODEL_ID = "auto";
+
 const VARIANT_PREFERENCES: Record<Complexity, readonly string[]> = {
   low: ["low", "fast", "quick"],
   medium: ["medium", "normal", "balanced"],
@@ -42,6 +44,16 @@ export function hasVerifiedStartingModel(
       model.providerID === selection.providerID &&
       model.id === selection.id &&
       isVerifiedFreeModel(model),
+  );
+}
+
+export function isValidStartingModel(
+  models: readonly RoutableModel[],
+  selection: Pick<ModelSelection, "providerID" | "id">,
+): boolean {
+  return (
+    selection.providerID === "opencode" &&
+    (selection.id === DYNAMIC_MODEL_ID || hasVerifiedStartingModel(models, selection))
   );
 }
 

@@ -4,9 +4,9 @@
   "plugins": ["./"],
   "agents": {
     "efficient": {
-      // Set "model" to an enabled free opencode model before using Efficient locally.
       "mode": "primary",
-      "description": "Automatically selects a suitable verified free opencode model for each request."
+      "description": "Automatically selects a suitable verified free opencode model for each request.",
+      "model": "opencode/auto"
     }
   }
 }

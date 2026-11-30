@@ -22,7 +22,7 @@ opencode plugin add opencode-efficient-agent
 
 ## Configure
 
-Add the `efficient` agent to your project's `opencode.jsonc`:
+Add the `efficient` agent to your global OpenCode config to make it available in every project. To limit it to one project, put the same `agents` block in that project's `opencode.jsonc`:
 
 ```jsonc
 {
@@ -31,13 +31,15 @@ Add the `efficient` agent to your project's `opencode.jsonc`:
     "efficient": {
       "mode": "primary",
       "description": "Automatically routes requests to a suitable free model.",
-      "model": "opencode/your-free-model-id"
+      "model": "opencode/auto"
     }
   }
 }
 ```
 
-Replace `your-free-model-id` with an enabled model ID from the `opencode` provider that is verified to be free. The configured starting model must itself be free because OpenCode's model-resolution hook only allows switching within the same provider.
+The `auto` model ID is a routing seed, not a model selection. Efficient reads the current model catalog through OpenCode's plugin API for each new request and selects an `opencode` model only when its reported costs are explicitly zero. This avoids pinning the agent to a specific free model that may later become unavailable. Model resolution is limited to the same provider.
+
+The plugin installation command installs the plugin; the `agents.efficient` block registers the agent in OpenCode.
 
 ## Use
 

@@ -38,7 +38,7 @@ Users simply select Efficient and submit their prompts. The plugin handles model
 
 - Only use free models from the `opencode` provider.
 - Never intentionally select paid models.
-- Configure Efficient with an enabled, verified free model from the `opencode` provider so model resolution can safely switch among that provider's candidates.
+- Configure Efficient with the `opencode/auto` routing seed so it can select from the current `opencode` model catalog without pinning a specific free model.
 - Automatic routing must only apply when Efficient is active.
 - Do not interfere with Build or Plan.
 - Never assume unsupported model capabilities or variants.
