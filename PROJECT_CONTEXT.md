@@ -22,7 +22,7 @@ Users simply select Efficient and submit their prompts. The plugin handles model
 
 5. **Variant Selection:** Automatically select an appropriate supported reasoning variant.
 
-6. **Fallback:** Handle unavailable models and rate limits by selecting another eligible free model.
+6. **Preflight Selection:** Choose from currently available eligible free models before request execution. Do not promise runtime switching after provider failures or rate limits unless OpenCode exposes a documented hook that guarantees it.
 
 ## Technical Requirements
 
@@ -38,10 +38,12 @@ Users simply select Efficient and submit their prompts. The plugin handles model
 
 - Only use free models from the `opencode` provider.
 - Never intentionally select paid models.
+- Configure Efficient with an enabled, verified free model from the `opencode` provider so model resolution can safely switch among that provider's candidates.
 - Automatic routing must only apply when Efficient is active.
 - Do not interfere with Build or Plan.
 - Never assume unsupported model capabilities or variants.
 - Keep routing decisions consistent throughout request execution.
+- Never fall back to a paid model. Runtime failover after rate limits is not part of the current supported behavior.
 - Prefer lightweight deterministic prompt analysis.
 - Do not invent undocumented APIs.
 

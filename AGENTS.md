@@ -1,49 +1,33 @@
 # Repository Guidance
 
-## Project
-
-This repository is an in-progress TypeScript OpenCode V2 plugin package. The intended third primary agent is named `Efficient`; it should analyze a prompt and route it to a suitable zero-cost model exposed by OpenCode's `opencode` provider. The package is distributed as `opencode-efficient-agent`.
-
-Read `PROJECT_CONTEXT.md` before implementation work. It defines the product responsibilities and constraints that source files must satisfy.
-
-## Current Worktree
-
-The checkout currently contains only package and configuration files plus documentation; `src/`, test sources, test configuration, and compiled output do not exist yet. Do not invent modules or a new public API when none exist. Implement only requested features and follow the incremental architecture described below.
+Read `PROJECT_CONTEXT.md` for product constraints. This is a Node.js 20+ TypeScript ESM package built as an OpenCode V2 server plugin.
 
 ## Commands
 
 - Install dependencies: `npm install`
 - Build: `npm run build`
-- Full type check: `npm run typecheck`
-- Test: `npm test`
-- Run the built CLI entry point: `npm start`
+- Type-check production and tests: `npm run typecheck`
+- Run all tests: `npm test`
+- Run one test file: `npm test -- test/routing.test.ts`
+- Check the package contents: `npm pack --dry-run`
 
-`npm run build` currently fails because `tsconfig.json` expects `src/**/*.ts` and no source files exist yet.
-
-`npm test` currently fails first because `tsconfig.test.json` is missing. The script also compiles test sources to `dist-test/test` and runs `node --test dist-test/test`; no single-test command is usable until test sources and `tsconfig.test.json` are added. `npm run typecheck` similarly fails because `src/` and `tsconfig.test.json` are missing.
-
-After implementation exists, use the narrowest relevant check: `npx tsc --noEmit` for source-only type checking and `npm test -- --test-name-pattern="<pattern>"` only if the test setup and Node test runner support forwarding that option. The repository does not currently establish a single-test convention.
+Tests use Vitest. Test files live under `test/`; production TypeScript lives under `src/`.
 
 ## Architecture
 
-The intended plugin separates routing concerns rather than modifying the behavior of OpenCode's existing Build or Plan agents:
+- `src/index.ts` wires the router into the official `@opencode/plugin` SDK. `experimental.model.resolve` routes only the `efficient` agent. The agent is declared in `opencode.jsonc` and must have an enabled, verified free starting model from provider `opencode`; the hook can only switch models within the starting provider.
+- `src/analyze-prompt.ts` derives a deterministic task profile from text and image attachment MIME types.
+- `src/model-catalog.ts` maps OpenCode model metadata into the routing model shape.
+- `src/routing.ts` filters eligible models, ranks by required capabilities/context/declared variants, and selects a declared variant only when its ID matches a recognized effort label.
+- Route results are cached per session and latest user-message ID so repeated model resolutions for one prompt stay consistent. Build and Plan are untouched.
 
-- prompt analysis determines task type, complexity, and reasoning needs;
-- model discovery reads only the `opencode` provider and filters to verified free models;
-- capability matching considers coding, reasoning, tool calling, vision, and context limits only when the SDK exposes those facts;
-- ranking selects the best eligible model for the prompt;
-- variant selection chooses only a variant explicitly supported by that model;
-- fallback replaces unavailable or rate-limited candidates with another eligible free model.
+## Conventions and Constraints
 
-The routing decision belongs to the `Efficient` agent path and must remain consistent for one request execution. It must not change routing when Build or Plan is active.
-
-## Key Conventions
-
-- Use strict TypeScript, ESM, and Node.js 20 or newer.
-- Preserve `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`, and `verbatimModuleSyntax`.
-- Keep dependencies minimal; do not add a framework or test dependency until the implementation actually requires it.
-- Use only documented OpenCode V2 Plugin SDK APIs. Do not assume model capabilities or reasoning variants that are not reported by the SDK/provider.
-- Select only free models from the `opencode` provider. Never deliberately fall back to a paid model.
-- Do not expand scope beyond an explicitly assigned task.
-- When adding source, place TypeScript under `src/` so the existing `tsconfig.json` include pattern is valid.
-- Before changing routing behavior, inspect the relevant existing implementation and tests if present.
+- Keep strict TypeScript options enabled, including `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUnusedLocals`, and `noUnusedParameters`.
+- Use only documented `@opencode/plugin` V2 APIs. The model-resolution hook is experimental and may require a compatible OpenCode release.
+- Route exclusively to enabled chat models from provider `opencode`. A model is considered free only when every reported cost tier explicitly reports zero input, output, cache-read, and cache-write costs; missing pricing is ineligible.
+- The `efficient` agent's configured starting model must itself pass the same free-model check.
+- Match tool and image needs only from reported model capabilities. Do not infer model quality/capabilities from names.
+- Fallback is preflight-only. Do not claim that provider/rate-limit failures automatically switch models; the documented retry hook does not guarantee another model resolution.
+- If there is no suitable verified free model or the `efficient` agent is missing from config, surface an explicit error. Never route to a paid model as a fallback.
+- Update README behavior/configuration details when changing supported routing or installation behavior.
