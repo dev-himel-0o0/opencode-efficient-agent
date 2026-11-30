@@ -1,7 +1,7 @@
 {
   "name": "opencode-efficient-agent",
-  "version": "1.0.0",
-  "description": "An intelligent OpenCode agent that analyzes prompts and automatically selects the best available free model and reasoning variant for every task.",
+  "version": "1.0.1",
+  "description": "OpenCode plugin that dynamically routes the Efficient agent to verified free models.",
   "author": {
     "name": "Himel",
     "email": "dev.himel.0@gmail.com"
@@ -24,7 +24,8 @@
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "prepack": "npm run build && npm test"
+    "prepack": "npm run build && npm test",
+    "prepublishOnly": "npm run typecheck"
   },
   "repository": {
     "type": "git",
