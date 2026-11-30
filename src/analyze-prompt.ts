@@ -19,15 +19,20 @@ const ANALYSIS_TERMS =
   /\b(analy[sz]e|review|compare|reason|explain|architecture|design|investigate|evaluate)\b/i;
 const WRITING_TERMS =
   /\b(write|draft|summarize|rewrite|translate|email|document)\b/i;
-const TOOL_TERMS = /\b(create|edit|update|change|run|execute|install|search|find|modify)\b/i;
+const TOOL_TERMS =
+  /\b(create|edit|update|change|run|execute|install|search|find|modify)\b/i;
 const HIGH_COMPLEXITY_TERMS =
   /\b(deep|comprehensive|architecture|root cause|multi[- ]step|thorough|complex)\b/i;
 const LOW_COMPLEXITY_TERMS = /\b(quick|brief|simple|short)\b/i;
 
-export function analyzePrompt({ text, attachmentMimes = [] }: PromptSignals): PromptProfile {
+export function analyzePrompt({
+  text,
+  attachmentMimes = [],
+}: PromptSignals): PromptProfile {
   const requiresVision =
-    attachmentMimes.some((mime) => mime === "image" || mime.startsWith("image/")) ||
-    /\b(image|photo|picture|screenshot|diagram)\b/i.test(text);
+    attachmentMimes.some(
+      (mime) => mime === "image" || mime.startsWith("image/"),
+    ) || /\b(image|photo|picture|screenshot|diagram)\b/i.test(text);
   const isCoding = CODING_TERMS.test(text);
   const taskType: TaskType = requiresVision
     ? "visual"
@@ -38,11 +43,12 @@ export function analyzePrompt({ text, attachmentMimes = [] }: PromptSignals): Pr
         : WRITING_TERMS.test(text)
           ? "writing"
           : "general";
-  const complexity: Complexity = HIGH_COMPLEXITY_TERMS.test(text) || text.length >= 900
-    ? "high"
-    : LOW_COMPLEXITY_TERMS.test(text)
-      ? "low"
-      : "medium";
+  const complexity: Complexity =
+    HIGH_COMPLEXITY_TERMS.test(text) || text.length >= 900
+      ? "high"
+      : LOW_COMPLEXITY_TERMS.test(text)
+        ? "low"
+        : "medium";
 
   return {
     taskType,

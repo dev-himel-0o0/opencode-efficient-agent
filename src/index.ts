@@ -15,14 +15,20 @@ export default Plugin.define({
 
     await ctx.session.hook("experimental.model.resolve", async (event) => {
       if (event.agent !== AGENT_ID) return;
+
       if (event.model.providerID !== "opencode") {
         throw new Error(
           'Efficient must be configured with a starting model from the "opencode" provider because model resolution cannot switch providers.',
         );
       }
 
-      const messages = await ctx.session.context({ sessionID: event.sessionID });
-      let latestUser: Extract<(typeof messages)[number], { type: "user" }> | undefined;
+      const messages = await ctx.session.context({
+        sessionID: event.sessionID,
+      });
+
+      let latestUser:
+        | Extract<(typeof messages)[number], { type: "user" }>
+        | undefined;
       for (let index = messages.length - 1; index >= 0; index -= 1) {
         const message = messages[index];
         if (message?.type === "user") {
@@ -30,8 +36,11 @@ export default Plugin.define({
           break;
         }
       }
+
       if (!latestUser) {
-        throw new Error(`Could not find a user prompt for Efficient session ${event.sessionID}.`);
+        throw new Error(
+          `Could not find a user prompt for Efficient session ${event.sessionID}.`,
+        );
       }
 
       let route = routesBySession.get(event.sessionID);
@@ -53,6 +62,7 @@ export default Plugin.define({
         text: latestUser.text,
         ...(attachmentMimes === undefined ? {} : { attachmentMimes }),
       });
+
       const selection = selectModel(currentModels, profile);
       if (!selection) {
         throw new Error(
@@ -68,6 +78,7 @@ export default Plugin.define({
           }`,
         ),
       };
+
       routesBySession.set(event.sessionID, route);
       event.model = route.model;
     });

@@ -48,7 +48,9 @@ export function toRoutableModel(model: OpenCodeModelInfo): RoutableModel {
       ...(cost.input === undefined ? {} : { input: cost.input }),
       ...(cost.output === undefined ? {} : { output: cost.output }),
       ...(cost.cache?.read === undefined ? {} : { cacheRead: cost.cache.read }),
-      ...(cost.cache?.write === undefined ? {} : { cacheWrite: cost.cache.write }),
+      ...(cost.cache?.write === undefined
+        ? {}
+        : { cacheWrite: cost.cache.write }),
     })) ?? [];
 
   return {

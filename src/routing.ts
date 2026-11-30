@@ -53,7 +53,8 @@ export function isValidStartingModel(
 ): boolean {
   return (
     selection.providerID === "opencode" &&
-    (selection.id === DYNAMIC_MODEL_ID || hasVerifiedStartingModel(models, selection))
+    (selection.id === DYNAMIC_MODEL_ID ||
+      hasVerifiedStartingModel(models, selection))
   );
 }
 
@@ -61,7 +62,9 @@ export function selectVariant(
   model: RoutableModel,
   complexity: Complexity,
 ): string | undefined {
-  const variants = new Map(model.variants.map((variant) => [variant.toLowerCase(), variant]));
+  const variants = new Map(
+    model.variants.map((variant) => [variant.toLowerCase(), variant]),
+  );
   return VARIANT_PREFERENCES[complexity]
     .map((preference) => variants.get(preference))
     .find((variant) => variant !== undefined);
@@ -84,7 +87,9 @@ export function selectModel(
     .map((model) => {
       const variant = selectVariant(model, profile.complexity);
       const contextScore =
-        profile.complexity === "high" ? Math.min(model.contextLimit, 1_000_000) / 100_000 : 0;
+        profile.complexity === "high"
+          ? Math.min(model.contextLimit, 1_000_000) / 100_000
+          : 0;
       const score =
         (model.supportsTools ? 2 : 0) +
         (supportsVision(model) ? 1 : 0) +
