@@ -45,5 +45,8 @@
   "homepage": "https://github.com/dev-himel-0o0/opencode-efficient-agent#readme",
   "devDependencies": {
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.19.6"
   }
 }
