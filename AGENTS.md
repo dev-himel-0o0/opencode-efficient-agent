@@ -24,6 +24,7 @@ Tests use Vitest. Test files live under `test/`; production TypeScript lives und
 ## Conventions and Constraints
 
 - Keep strict TypeScript options enabled, including `exactOptionalPropertyTypes`, `noUncheckedIndexedAccess`, `noUnusedLocals`, and `noUnusedParameters`.
+- Never use the `any` type anywhere in this project. Use explicit types, generics, `unknown` with narrowing, or accurate interfaces instead.
 - Use only documented `@opencode/plugin` V2 APIs. The model-resolution hook is experimental and may require a compatible OpenCode release.
 - Route exclusively to enabled chat models from provider `opencode`. A model is considered free only when every reported cost tier explicitly reports zero input, output, cache-read, and cache-write costs; missing pricing is ineligible.
 - The `opencode/auto` seed is a routing sentinel, not an eligible model. Every selected model must still pass the live free-model and capability checks.
